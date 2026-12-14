@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Passez votre commande auprès de Camilla Boutique.">
+  <title>Commander | Camilla Boutique</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-commande">
+  <header class="header">
+    <a class="logo" href="index.html#accueil" aria-label="Retour à l'accueil">
+      <img src="COVER CB/Fichier 1.png" alt="Camilla Boutique" width="86" height="86">
+    </a>
+    <nav class="navigation navigation--catalogue" aria-label="Navigation principale">
+      <a href="index.html#accueil">Accueil</a>
+      <a href="index.html#vetements">Vêtements</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="commande.html" aria-current="page">Commander</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="commande-section">
+      <div class="commande-entete">
+        <p class="eyebrow">Camilla Boutique</p>
+        <h1>Votre commande</h1>
+        <p>Renseignez vos coordonnées. Votre message sera préparé dans WhatsApp pour confirmation.</p>
+      </div>
+      <div class="commande-carte">
+        <form class="commande-formulaire" id="formulaire-commande">
+          <p id="modele-selectionne" class="commande-note" hidden></p>
+          <label for="nom-complet">Nom complet
+            <input id="nom-complet" name="nom-complet" type="text" autocomplete="name" required>
+          </label>
+          <label for="numero">Numéro de téléphone
+            <input id="numero" name="numero" type="tel" autocomplete="tel" required>
+          </label>
+          <label for="ville">Ville
+            <input id="ville" name="ville" type="text" autocomplete="address-level2" required>
+          </label>
+          <label for="lieu-livraison">Lieu de livraison
+            <textarea id="lieu-livraison" name="lieu-livraison" autocomplete="street-address" required></textarea>
+          </label>
+          <button class="bouton" type="submit">Continuer sur WhatsApp</button>
+          <p class="commande-note">WhatsApp s’ouvrira avec votre commande préremplie. Vous pourrez la vérifier et l’envoyer.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Camilla Boutique — Votre destination mode.</p>
+    <small>&copy; <span id="annee"></span> Camilla Boutique</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

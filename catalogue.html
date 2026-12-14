@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catalogue complet Camilla Boutique.">
+  <title>Catalogue | Camilla Boutique</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-catalogue">
+  <header class="header">
+    <a class="logo" href="index.html#accueil" aria-label="Retour à l'accueil">
+      <img src="COVER CB/Fichier 1.png" alt="Camilla Boutique" width="86" height="86">
+    </a>
+    <nav class="navigation navigation--catalogue" aria-label="Navigation principale">
+      <a href="index.html#accueil">Accueil</a>
+      <a href="index.html#vetements">Vêtements</a>
+      <a href="catalogue.html" aria-current="page">Catalogue</a>
+      <a href="commande.html">Commander</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="catalogue-entete catalogue-entete--page">
+      <p class="eyebrow">Collection exclusive</p>
+      <h1 id="titre-catalogue">Nos catalogues</h1>
+      <p id="description-catalogue">Choisissez un modèle et trouve ton style</p>
+    </section>
+    <section class="catalogue-grille catalogue-grille--complete" id="liste-modeles" aria-label="Catalogues disponibles"></section>
+    <section class="flipbook" id="lecteur-catalogue" aria-label="Catalogue feuilletable" hidden>
+      <a class="retour-catalogues" href="catalogue.html">← Tous les catalogues</a>
+      <div class="flipbook-livre">
+        <button class="flipbook-fleche flipbook-fleche--gauche" id="page-precedente" type="button" aria-label="Page précédente">‹</button>
+        <div class="flipbook-page">
+          <div class="flipbook-visuels">
+            <img id="image-page" src="" alt="">
+            <img id="image-page-suivante" src="" alt="" aria-hidden="true">
+          </div>
+          <p id="legende-page" aria-live="polite"></p>
+        </div>
+        <button class="flipbook-fleche flipbook-fleche--droite" id="page-suivante" type="button" aria-label="Page suivante">›</button>
+      </div>
+      <p class="flipbook-aide">Utilisez les flèches ou les touches ← → pour feuilleter.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Camilla Boutique — Votre destination mode preferé.</p>
+    <small>&copy; <span id="annee"></span> Camilla Boutique</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
