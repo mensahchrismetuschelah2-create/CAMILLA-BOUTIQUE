@@ -5,9 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Découvrez les dernières créations et les collections exclusives de Camilla Boutique.">
   <title>Camilla Boutique | Nouvelle collection</title>
+  <script>
+    if (sessionStorage.getItem("camilla-intro-vue")) {
+      document.documentElement.classList.add("ecran-garde-deja-vu");
+    } else {
+      sessionStorage.setItem("camilla-intro-vue", "true");
+    }
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="ecran-garde" aria-hidden="true">
+    <div class="ecran-garde-contenu">
+      <img src="COVER CB/Fichier 1.png" alt="">
+      <span>Camilla Boutique</span>
+    </div>
+  </div>
   <header class="header">
     <a class="logo" href="#accueil" aria-label="Retour à l'accueil">
       <img src="COVER CB/Fichier 1.png" alt="Camilla Boutique" width="86" height="86">

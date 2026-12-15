@@ -5,9 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Catalogue complet Camilla Boutique.">
   <title>Catalogue | Camilla Boutique</title>
+  <script>
+    if (sessionStorage.getItem("camilla-intro-vue")) {
+      document.documentElement.classList.add("ecran-garde-deja-vu");
+    } else {
+      sessionStorage.setItem("camilla-intro-vue", "true");
+    }
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="page-catalogue">
+  <div class="ecran-garde" aria-hidden="true">
+    <div class="ecran-garde-contenu">
+      <img src="COVER CB/Fichier 1.png" alt="">
+      <span>Camilla Boutique</span>
+    </div>
+  </div>
   <header class="header">
     <a class="logo" href="index.html#accueil" aria-label="Retour à l'accueil">
       <img src="COVER CB/Fichier 1.png" alt="Camilla Boutique" width="86" height="86">
@@ -23,6 +36,7 @@
 
   <main>
     <section class="catalogue-entete catalogue-entete--page">
+      <a class="bouton bouton--clair brochure-telecharger" href="brochure.pdf" download="Camilla-Boutique-Brochure.pdf">Télécharger la brochure</a>
       <p class="eyebrow">Collection exclusive</p>
       <h1 id="titre-catalogue">Nos catalogues</h1>
       <p id="description-catalogue">Choisissez un modèle et trouve ton style</p>
@@ -38,6 +52,7 @@
             <img id="image-page-suivante" src="" alt="" aria-hidden="true">
           </div>
           <p id="legende-page" aria-live="polite"></p>
+          <a class="bouton flipbook-commander" id="commander-modele">Commander ce modèle</a>
         </div>
         <button class="flipbook-fleche flipbook-fleche--droite" id="page-suivante" type="button" aria-label="Page suivante">›</button>
       </div>

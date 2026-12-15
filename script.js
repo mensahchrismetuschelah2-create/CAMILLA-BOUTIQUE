@@ -45,13 +45,38 @@ if ("IntersectionObserver" in window) {
 const annee = document.querySelector("#annee");
 if (annee) annee.textContent = new Date().getFullYear();
 
+const nomsModeles = [
+  null,
+  "L'Alliance",
+  "Élégance Graphique",
+  "Éclat d'Été",
+  "Épure Rayée",
+  "Jardin d'Émeraude",
+  "Prisme Coloré",
+  "Noir Sauvage",
+  "Émeraude Bohème",
+  "Chic Intemporel",
+  "Élégance Nocturne",
+  "Aura Pourpre",
+  "Fuchsia Élégant",
+  "Éclat Précieux",
+  "Soleil d'Abidjan",
+  "Ambre Envoûtant",
+  "Harmonie Minérale",
+  "Majesté Turquoise",
+  "Rose d'Empire",
+  "Jardin Tropical"
+];
+const referenceModele = (numero) => `Modèle ${String(numero).padStart(2, "0")}`;
+
 const formulaireCommande = document.querySelector("#formulaire-commande");
 if (formulaireCommande) {
   const numeroWhatsApp = "2250142077279";
   const numeroModele = Number(new URLSearchParams(window.location.search).get("modele"));
-  const modele = Number.isInteger(numeroModele) && numeroModele >= 1 && numeroModele <= 6
-    ? `Modèle ${String(numeroModele).padStart(2, "0")}`
+  const nomModele = Number.isInteger(numeroModele) && numeroModele >= 1 && numeroModele < nomsModeles.length
+    ? nomsModeles[numeroModele]
     : "";
+  const modele = nomModele ? `${referenceModele(numeroModele)} — ${nomModele}` : "";
   const modeleSelectionne = document.querySelector("#modele-selectionne");
 
   if (modele && modeleSelectionne) {
@@ -82,45 +107,136 @@ if (listeModeles && lecteurCatalogue) {
   const catalogues = [
     {
       numero: 1,
-      nom: "Modèle 01",
+      nom: nomsModeles[1],
       couverture: "COLLECTION CB/wetransfer_tenue-1_2026-05-28_0509/1.png",
       photos: ["M1.jpg", "M2.jpg", "M3.jpg", "M4.jpg", "M5.jpg"],
       dossier: "COLLECTION CB/wetransfer_tenue-1_2026-05-28_0509"
     },
     {
       numero: 2,
-      nom: "Modèle 02",
+      nom: nomsModeles[2],
       couverture: "COLLECTION CB/wetransfer_tenue-2_2026-05-28_0510/1.png",
       photos: ["A1.jpg", "A2.jpg", "A3.jpg", "A4.jpg", "A5.jpg"],
       dossier: "COLLECTION CB/wetransfer_tenue-2_2026-05-28_0510"
     },
     {
       numero: 3,
-      nom: "Modèle 03",
+      nom: nomsModeles[3],
       couverture: "COLLECTION CB/wetransfer_tenue-4_2026-05-28_0512/1.png",
       photos: ["Y1.jpg", "Y2.jpg", "Y3.jpg", "Y4.jpg", "Y5.jpg"],
       dossier: "COLLECTION CB/wetransfer_tenue-4_2026-05-28_0512"
     },
     {
       numero: 4,
-      nom: "Modèle 04",
+      nom: nomsModeles[4],
       couverture: "COLLECTION CB/wetransfer_tenue-6_2026-05-28_0514/1.gif",
       photos: ["G1.jpg", "G2.jpg", "G3.jpg", "G4.jpg", "G5.jpg"],
       dossier: "COLLECTION CB/wetransfer_tenue-6_2026-05-28_0514"
     },
     {
       numero: 5,
-      nom: "Modèle 05",
+      nom: nomsModeles[5],
       couverture: "COLLECTION CB/wetransfer_tenue-7_2026-05-28_0515/NOUVELLE-COLLECTION-CAMILLA.png",
       photos: ["R1.jpg", "R2.jpg", "R3.jpg", "R4.jpg", "R5.jpg"],
       dossier: "COLLECTION CB/wetransfer_tenue-7_2026-05-28_0515"
     },
     {
       numero: 6,
-      nom: "Modèle 06",
+      nom: nomsModeles[6],
       couverture: "COLLECTION CB/wetransfer_tenue-8_2026-05-28_0515/1.gif",
       photos: ["K1.jpg", "K2.jpg", "K3.jpg", "K4.jpg", "K5.jpg"],
       dossier: "COLLECTION CB/wetransfer_tenue-8_2026-05-28_0515"
+    },
+    {
+      numero: 7,
+      nom: nomsModeles[7],
+      couverture: "COLLECTION CB/COVER CB/O3.gif",
+      photos: ["O1.jpg", "O2.jpg", "O3.jpg", "O4.jpg", "O5.jpg"],
+      dossier: "COLLECTION CB/wetransfer_tenue-9_2026-05-28_0516"
+    },
+    {
+      numero: 8,
+      nom: nomsModeles[8],
+      couverture: "COLLECTION CB/COVER CB/P3.gif",
+      photos: ["P1.jpg", "P2.jpg", "P3.jpg", "P4.jpg", "P5.jpg"],
+      dossier: "COLLECTION CB/wetransfer_mannequin-1_2026-05-28_1757/wetransfer_tenue-10_2026-05-28_0517"
+    },
+    {
+      numero: 9,
+      nom: nomsModeles[9],
+      couverture: "COLLECTION CB/COVER CB/T1.gif",
+      photos: ["T1.jpg", "T2.jpg", "T3.jpg", "T4.jpg", "T5.jpg"],
+      dossier: "COLLECTION CB/wetransfer_tenue-11_2026-05-28_0518"
+    },
+    {
+      numero: 10,
+      nom: nomsModeles[10],
+      couverture: "COLLECTION CB/COVER CB/F3.png",
+      photos: ["F1.jpg", "F2.jpg", "F3.jpg", "F4.jpg", "F5.jpg"],
+      dossier: "COLLECTION CB/wetransfer_tenue-12_2026-05-28_0537"
+    },
+    {
+      numero: 11,
+      nom: nomsModeles[11],
+      couverture: "COLLECTION CB/COVER CB/R3.png",
+      photos: ["R1.jpg", "R2.jpg", "R3.jpg", "R4.jpg"],
+      dossier: "COLLECTION CB/wetransfer_tenue-13_2026-05-28_0746"
+    },
+    {
+      numero: 12,
+      nom: nomsModeles[12],
+      couverture: "COLLECTION CB/COVER CB/U4.png",
+      photos: ["U1.jpg", "U2.jpg", "U3.jpg", "U4.jpg", "U5.jpg", "U6.jpg", "U7.jpg"],
+      dossier: "COLLECTION CB/wetransfer_tenue-14_2026-05-28_0838"
+    },
+    {
+      numero: 13,
+      nom: nomsModeles[13],
+      couverture: "COLLECTION CB/COVER CB/V2.png",
+      photos: ["V1.jpg", "V2.jpg", "V3.jpg", "V4.jpg"],
+      dossier: "COLLECTION CB/wetransfer_tenue-15_2026-05-28_0850"
+    },
+    {
+      numero: 14,
+      nom: nomsModeles[14],
+      couverture: "COLLECTION CB/COVER CB/M3.png",
+      photos: ["M1.jpg", "M2.jpg", "M3.jpg", "M4.jpg", "M5.jpg"],
+      dossier: "COLLECTION CB/wetransfer_tenue-16_2026-05-28_0908"
+    },
+    {
+      numero: 15,
+      nom: nomsModeles[15],
+      couverture: "COLLECTION CB/COVER CB/Q2.png",
+      photos: ["Q1.jpg", "Q2.jpg", "Q3.jpg", "Q4.jpg", "Q5.jpg"],
+      dossier: "COLLECTION CB/wetransfer_tenue-17_2026-05-28_0928"
+    },
+    {
+      numero: 16,
+      nom: nomsModeles[16],
+      couverture: "COLLECTION CB/COVER CB/R1.png",
+      photos: ["R1.jpg", "R2.jpg", "R3.jpg", "R4.jpg", "R5.jpg"],
+      dossier: "COLLECTION CB/wetransfer_tenue-18_2026-05-28_1012"
+    },
+    {
+      numero: 17,
+      nom: nomsModeles[17],
+      couverture: "COLLECTION CB/COVER CB/S4.png",
+      photos: ["S1.jpg", "S2.jpg", "S3.jpg", "S4.jpg", "S5.jpg"],
+      dossier: "COLLECTION CB/wetransfer_tenue-19_2026-05-28_1031"
+    },
+    {
+      numero: 18,
+      nom: nomsModeles[18],
+      couverture: "COLLECTION CB/COVER CB/D4.png",
+      photos: ["D1.jpg", "D2.jpg", "D3.jpg", "D4.jpg"],
+      dossier: "COLLECTION CB/wetransfer_mannequin-6_2026-05-28_1801"
+    },
+    {
+      numero: 19,
+      nom: nomsModeles[19],
+      couverture: "COLLECTION CB/COVER CB/W1.png",
+      photos: [],
+      dossier: ""
     }
   ];
 
@@ -131,6 +247,7 @@ if (listeModeles && lecteurCatalogue) {
   let imagePageSuivante = document.querySelector("#image-page-suivante");
   const visuelsFlipbook = document.querySelector(".flipbook-visuels");
   const legendePage = document.querySelector("#legende-page");
+  const boutonCommander = document.querySelector("#commander-modele");
   const boutonPrecedent = document.querySelector("#page-precedente");
   const boutonSuivant = document.querySelector("#page-suivante");
   const pages = (catalogue) => [
@@ -141,8 +258,8 @@ if (listeModeles && lecteurCatalogue) {
   listeModeles.innerHTML = catalogues.map((catalogue) => `
     <article class="catalogue-carte-conteneur">
       <a class="catalogue-carte" href="catalogue.html?modele=${catalogue.numero}">
-        <img src="${catalogue.couverture}" alt="Couverture du ${catalogue.nom}">
-        <span><b>${catalogue.nom}</b><small>Feuilleter le catalogue</small></span>
+        <img src="catalogue-covers/modele-${String(catalogue.numero).padStart(2, "0")}.jpg" loading="lazy" decoding="async" alt="Couverture de ${catalogue.nom}, ${referenceModele(catalogue.numero)}">
+        <span><b>${catalogue.nom}</b><small>${referenceModele(catalogue.numero)} · Feuilleter</small></span>
       </a>
       <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=${catalogue.numero}">Commander</a>
     </article>
@@ -164,7 +281,7 @@ if (listeModeles && lecteurCatalogue) {
     };
     const afficherPage = () => {
       imagePage.src = images[pageActuelle];
-      imagePage.alt = `${catalogueActif.nom}, ${pageActuelle === 0 ? "couverture" : `photo ${pageActuelle}`}`;
+      imagePage.alt = `${catalogueActif.nom}, ${referenceModele(catalogueActif.numero)}, ${pageActuelle === 0 ? "couverture" : `photo ${pageActuelle}`}`;
       legendePage.textContent = legende(pageActuelle);
       actualiserCommandes();
     };
@@ -174,7 +291,7 @@ if (listeModeles && lecteurCatalogue) {
 
       transitionEnCours = true;
       actualiserCommandes();
-      imagePageSuivante.alt = `${catalogueActif.nom}, ${prochainePage === 0 ? "couverture" : `photo ${prochainePage}`}`;
+      imagePageSuivante.alt = `${catalogueActif.nom}, ${referenceModele(catalogueActif.numero)}, ${prochainePage === 0 ? "couverture" : `photo ${prochainePage}`}`;
 
       try {
         await new Promise((resolve, reject) => {
@@ -222,8 +339,9 @@ if (listeModeles && lecteurCatalogue) {
 
     selectionModeles.hidden = true;
     listeModeles.hidden = true;
-    titreCatalogue.textContent = catalogueActif.nom;
-    descriptionCatalogue.textContent = "Feuilletez les photos de ce modèle.";
+    titreCatalogue.textContent = `${catalogueActif.nom} — ${referenceModele(catalogueActif.numero)}`;
+    descriptionCatalogue.textContent = "Feuilletez les photos de cette tenue.";
+    boutonCommander.href = `commande.html?modele=${catalogueActif.numero}`;
     lecteurCatalogue.hidden = false;
     afficherPage();
 

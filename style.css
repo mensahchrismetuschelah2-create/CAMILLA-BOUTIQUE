@@ -20,6 +20,60 @@ body {
 }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
+.ecran-garde {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--encre);
+  animation: ecran-garde-sortie .5s ease 2s forwards;
+}
+.ecran-garde-deja-vu .ecran-garde { display: none; }
+.ecran-garde-contenu {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  color: var(--blanc);
+}
+.ecran-garde-contenu img {
+  width: clamp(130px, 24vw, 220px);
+  filter: brightness(0) invert(1);
+  animation:
+    ecran-garde-logo 1.2s cubic-bezier(.2, .8, .2, 1) both,
+    ecran-garde-briller 2.5s ease-in-out both;
+}
+.ecran-garde-contenu span {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  animation: ecran-garde-nom .55s ease .35s both;
+}
+.ecran-garde-contenu span::before {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 1px;
+  margin: 0 auto 12px;
+  background: var(--terracotta);
+}
+@keyframes ecran-garde-logo {
+  from { opacity: 0; transform: scale(.72) rotate(-8deg); }
+  65% { opacity: 1; transform: scale(1.04) rotate(2deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes ecran-garde-briller {
+  0%, 100% { filter: brightness(0) invert(1) drop-shadow(0 0 0 rgba(255, 253, 248, 0)); }
+  35%, 65% { filter: brightness(0) invert(1) drop-shadow(0 0 12px rgba(255, 253, 248, .8)) drop-shadow(0 0 28px rgba(168, 79, 50, .6)); }
+}
+@keyframes ecran-garde-nom {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ecran-garde-sortie {
+  to { opacity: 0; visibility: hidden; }
+}
 h1, h2 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; line-height: 0.95; }
 h1 { font-size: clamp(4rem, 8vw, 7.5rem); }
 h2 { font-size: clamp(3rem, 6vw, 5.5rem); }
@@ -194,9 +248,9 @@ h2 { font-size: clamp(3rem, 6vw, 5.5rem); }
   text-decoration: none;
   box-shadow: 0 16px 40px rgba(67, 48, 35, .08);
 }
-#catalogue .catalogue-carte { animation: catalogue-flotter 3.8s ease-in-out infinite alternate; }
-#catalogue .catalogue-carte:nth-child(3n + 2) { animation-delay: -1.25s; }
-#catalogue .catalogue-carte:nth-child(3n) { animation-delay: -2.5s; }
+.catalogue-grille .catalogue-carte { animation: catalogue-flotter 3.8s ease-in-out infinite alternate; }
+.catalogue-grille .catalogue-carte-conteneur:nth-child(3n + 2) .catalogue-carte { animation-delay: -1.25s; }
+.catalogue-grille .catalogue-carte-conteneur:nth-child(3n) .catalogue-carte { animation-delay: -2.5s; }
 @keyframes catalogue-flotter {
   from { translate: 0 -16px; }
   to { translate: 0 16px; }
@@ -306,7 +360,17 @@ h2 { font-size: clamp(3rem, 6vw, 5.5rem); }
 .cache { opacity: 0; transform: translateY(30px); }
 
 .catalogue-entete--page {
+  position: relative;
+  max-width: none;
   padding: 90px 20px 20px;
+}
+.brochure-telecharger {
+  position: absolute;
+  top: 18px;
+  right: clamp(20px, 5vw, 72px);
+  min-height: 42px;
+  padding: 9px 16px;
+  font-size: .78rem;
 }
 .catalogue-grille--complete { padding: 20px 20px 100px; }
 .page-catalogue [hidden] { display: none !important; }
@@ -375,6 +439,10 @@ h2 { font-size: clamp(3rem, 6vw, 5.5rem); }
   text-align: center;
   font-size: .82rem;
   font-weight: 700;
+}
+.flipbook-commander {
+  display: flex;
+  margin: 0 12px 12px;
 }
 .flipbook-fleche {
   position: absolute;
@@ -457,6 +525,7 @@ h2 { font-size: clamp(3rem, 6vw, 5.5rem); }
   .defile { height: 480px; }
   #catalogue { padding: 70px 20px; }
   .catalogue-grille { grid-template-columns: 1fr; }
+  .brochure-telecharger { right: 16px; }
   .commande-section { padding: 58px 16px 70px; }
   .catalogue-carte img { height: 500px; }
   .flipbook { padding: 0 16px 60px; }
@@ -475,9 +544,11 @@ h2 { font-size: clamp(3rem, 6vw, 5.5rem); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .ecran-garde { animation-duration: .01ms; animation-delay: 0s; }
+  .ecran-garde-contenu img, .ecran-garde-contenu span { animation-duration: .01ms; animation-delay: 0s; }
   .piste { animation: none; }
   .hero-image { animation: none; }
-  #catalogue .catalogue-carte { animation: none; }
+  .catalogue-grille .catalogue-carte { animation: none; }
   .flipbook-visuels img { transition: none; }
   .cache { opacity: 1; transform: none; }
   .bouton, .catalogue-carte img { transition: none; }
