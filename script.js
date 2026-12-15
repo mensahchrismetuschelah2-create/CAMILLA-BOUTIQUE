@@ -251,8 +251,8 @@ if (listeModeles && lecteurCatalogue) {
   const boutonPrecedent = document.querySelector("#page-precedente");
   const boutonSuivant = document.querySelector("#page-suivante");
   const pages = (catalogue) => [
-    catalogue.couverture,
-    ...catalogue.photos.map((photo) => `${catalogue.dossier}/${photo}`)
+    `catalogue-covers/modele-${String(catalogue.numero).padStart(2, "0")}.jpg`,
+    ...catalogue.photos.map((photo) => `images-optimisees/${catalogue.dossier}/${photo}`)
   ];
 
   listeModeles.innerHTML = catalogues.map((catalogue) => `
