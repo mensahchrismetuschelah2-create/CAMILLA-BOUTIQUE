@@ -6,6 +6,9 @@
   <meta name="description" content="Catalogue complet Camilla Boutique.">
   <title>Catalogue | Camilla Boutique</title>
   <script>
+    if (localStorage.getItem("camilla-mode-nuit") === "true") {
+      document.documentElement.classList.add("mode-nuit");
+    }
     if (sessionStorage.getItem("camilla-intro-vue")) {
       document.documentElement.classList.add("ecran-garde-deja-vu");
     } else {
@@ -32,6 +35,12 @@
       <a href="commande.html">Commander</a>
       <a href="index.html#contact">Contact</a>
     </nav>
+    <button class="mode-nuit-bouton" type="button" aria-label="Activer le mode nuit" aria-pressed="false" title="Activer le mode nuit">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M20.2 15.7A8.6 8.6 0 0 1 8.3 3.8 8.7 8.7 0 1 0 20.2 15.7Z"></path>
+        <path d="M17.5 3.2v3.2M15.9 4.8h3.2"></path>
+      </svg>
+    </button>
   </header>
 
   <main>

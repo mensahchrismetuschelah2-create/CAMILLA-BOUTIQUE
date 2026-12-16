@@ -1,5 +1,23 @@
 const menuBouton = document.querySelector(".menu-bouton");
 const navigation = document.querySelector(".navigation");
+const modeNuitBouton = document.querySelector(".mode-nuit-bouton");
+
+if (modeNuitBouton) {
+  const actualiserModeNuitBouton = () => {
+    const actif = document.documentElement.classList.contains("mode-nuit");
+    const action = actif ? "Désactiver" : "Activer";
+    modeNuitBouton.setAttribute("aria-label", `${action} le mode nuit`);
+    modeNuitBouton.setAttribute("title", `${action} le mode nuit`);
+    modeNuitBouton.setAttribute("aria-pressed", String(actif));
+  };
+
+  actualiserModeNuitBouton();
+  modeNuitBouton.addEventListener("click", () => {
+    const actif = document.documentElement.classList.toggle("mode-nuit");
+    localStorage.setItem("camilla-mode-nuit", String(actif));
+    actualiserModeNuitBouton();
+  });
+}
 
 if (menuBouton && navigation) {
   menuBouton.addEventListener("click", () => {

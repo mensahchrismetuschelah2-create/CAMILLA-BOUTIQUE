@@ -158,6 +158,22 @@ h2 { font-size: clamp(3rem, 6vw, 5.5rem); }
 }
 .navigation a:hover::after { transform: scaleX(1); }
 .menu-bouton { display: none; }
+.mode-nuit-bouton {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(38, 33, 29, .16);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--terracotta-fonce);
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.mode-nuit-bouton:hover { transform: rotate(-12deg); }
+.mode-nuit-bouton svg { width: 22px; height: 22px; fill: currentColor; }
+.mode-nuit-bouton svg path + path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 1.5; }
 
 .hero {
   min-height: calc(100vh - 104px);
@@ -574,3 +590,43 @@ h2 { font-size: clamp(3rem, 6vw, 5.5rem); }
   .cache { opacity: 1; transform: none; }
   .bouton, .catalogue-carte img { transition: none; }
 }
+
+.mode-nuit {
+  color-scheme: dark;
+  --creme: #191714;
+  --sable: #211e1a;
+  --terracotta: #c77b5c;
+  --terracotta-fonce: #e2a486;
+}
+.mode-nuit body { color: #f1ece4; }
+.mode-nuit .header { background: rgba(25, 23, 20, .96); border-bottom-color: rgba(255, 253, 248, .1); }
+.mode-nuit .navigation { background: #292622; }
+.mode-nuit .navigation--catalogue { background: transparent; }
+.mode-nuit .mode-nuit-bouton { border-color: rgba(255, 253, 248, .24); }
+.mode-nuit .mode-nuit-bouton:hover { background: #332a24; }
+.mode-nuit .catalogue-entete > p:last-child,
+.mode-nuit .commande-entete > p:last-child,
+.mode-nuit .commande-note,
+.mode-nuit .flipbook-aide { color: #c1b8ae; }
+.mode-nuit .catalogue-carte,
+.mode-nuit .commande-carte,
+.mode-nuit .flipbook-page { background: #292622; color: #f1ece4; }
+.mode-nuit .bouton--clair,
+.mode-nuit .contact-section .bouton {
+  background: #332a24;
+  color: #f1ece4;
+}
+.mode-nuit .hero-image { border-color: #292622; }
+.mode-nuit .commande-carte { border-color: rgba(255, 253, 248, .12); }
+.mode-nuit .commande-formulaire input,
+.mode-nuit .commande-formulaire textarea {
+  border-color: #51483e;
+  background: #1d1b18;
+  color: #f1ece4;
+}
+.mode-nuit .flipbook-livre {
+  background: #292622;
+  box-shadow: inset 0 0 0 10px rgba(255, 253, 248, .08), 0 24px 60px rgba(0, 0, 0, .35);
+}
+.mode-nuit .flipbook-visuels img { background: #1d1b18; }
+.mode-nuit .retour-catalogues { color: var(--terracotta-fonce); }
