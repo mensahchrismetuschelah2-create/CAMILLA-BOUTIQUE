@@ -273,16 +273,6 @@ if (listeModeles && lecteurCatalogue) {
     ...catalogue.photos.map((photo) => `images-optimisees/${catalogue.dossier}/${photo}`)
   ];
 
-  listeModeles.innerHTML = catalogues.map((catalogue) => `
-    <article class="catalogue-carte-conteneur">
-      <a class="catalogue-carte" href="catalogue.html?modele=${catalogue.numero}">
-        <img src="catalogue-covers/modele-${String(catalogue.numero).padStart(2, "0")}.jpg" loading="lazy" decoding="async" alt="Couverture de ${catalogue.nom}, ${referenceModele(catalogue.numero)}">
-        <span><b>${catalogue.nom}</b><small>${referenceModele(catalogue.numero)} · Feuilleter</small></span>
-      </a>
-      <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=${catalogue.numero}">Commander</a>
-    </article>
-  `).join("");
-
   const numeroDemande = Number(new URLSearchParams(window.location.search).get("modele"));
   const catalogueActif = catalogues.find((catalogue) => catalogue.numero === numeroDemande);
 

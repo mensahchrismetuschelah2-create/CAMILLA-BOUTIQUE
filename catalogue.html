@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <!-- Réglages de base de la page : langue, affichage mobile, description et titre. -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Catalogue complet Camilla Boutique.">
   <title>Catalogue | Camilla Boutique</title>
+  <!-- Garde en mémoire le thème choisi et évite de rejouer l'écran d'introduction. -->
   <script>
     if (localStorage.getItem("camilla-mode-nuit") === "true") {
       document.documentElement.classList.add("mode-nuit");
@@ -15,15 +17,19 @@
       sessionStorage.setItem("camilla-intro-vue", "true");
     }
   </script>
-  <link rel="stylesheet" href="style.css">
+  <!-- Les styles de la page catalogue sont regroupés dans ce fichier CSS partagé. -->
+  <link rel="stylesheet" href="style.css?v=intro-single-pass-2026">
 </head>
 <body class="page-catalogue">
+  <!-- Petit écran d'accueil affiché au chargement de la page. -->
   <div class="ecran-garde" aria-hidden="true">
     <div class="ecran-garde-contenu">
-      <img src="COVER CB/Fichier 1.png" alt="">
+      <img class="ecran-garde-ruban" src="images-optimisees/ruban-ecran-garde.svg?v=single-pass-2026" alt="" decoding="async">
+      <img class="ecran-garde-logo" src="COVER CB/Fichier 1.png" alt="">
       <span>Camilla Boutique</span>
     </div>
   </div>
+  <!-- En-tête commun : logo, navigation et bouton du mode nuit. -->
   <header class="header">
     <a class="logo" href="index.html#accueil" aria-label="Retour à l'accueil">
       <img src="COVER CB/Fichier 1.png" alt="Camilla Boutique" width="86" height="86">
@@ -44,13 +50,150 @@
   </header>
 
   <main>
+    <!-- Présentation de la page et bouton de téléchargement de la brochure. -->
     <section class="catalogue-entete catalogue-entete--page">
       <a class="bouton bouton--clair brochure-telecharger" href="brochure.pdf" download="Camilla-Boutique-Brochure.pdf">Télécharger la brochure</a>
       <p class="eyebrow">Collection exclusive</p>
       <h1 id="titre-catalogue">Nos catalogues</h1>
       <p id="description-catalogue">Choisissez un modèle et trouve ton style</p>
     </section>
-    <section class="catalogue-grille catalogue-grille--complete" id="liste-modeles" aria-label="Catalogues disponibles"></section>
+    <!-- Couvertures des 19 catalogues : les images et les liens sont écrits directement dans cette page. -->
+    <section class="catalogue-grille catalogue-grille--complete" id="liste-modeles" aria-label="Catalogues disponibles">
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=1">
+          <img src="catalogue-covers/modele-01.jpg" loading="lazy" decoding="async" alt="Couverture de L'Alliance, modèle 01">
+          <span><b>L'Alliance</b><small>Modèle 01 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=1">Commander</a>
+      </article>
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=2">
+          <img src="catalogue-covers/modele-02.jpg" loading="lazy" decoding="async" alt="Couverture d'Élégance Graphique, modèle 02">
+          <span><b>Élégance Graphique</b><small>Modèle 02 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=2">Commander</a>
+      </article>
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=3">
+          <img src="catalogue-covers/modele-03.jpg" loading="lazy" decoding="async" alt="Couverture d'Éclat d'Été, modèle 03">
+          <span><b>Éclat d'Été</b><small>Modèle 03 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=3">Commander</a>
+      </article>
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=4">
+          <img src="catalogue-covers/modele-04.jpg" loading="lazy" decoding="async" alt="Couverture d'Épure Rayée, modèle 04">
+          <span><b>Épure Rayée</b><small>Modèle 04 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=4">Commander</a>
+      </article>
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=5">
+          <img src="catalogue-covers/modele-05.jpg" loading="lazy" decoding="async" alt="Couverture de Jardin d'Émeraude, modèle 05">
+          <span><b>Jardin d'Émeraude</b><small>Modèle 05 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=5">Commander</a>
+      </article>
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=6">
+          <img src="catalogue-covers/modele-06.jpg" loading="lazy" decoding="async" alt="Couverture de Prisme Coloré, modèle 06">
+          <span><b>Prisme Coloré</b><small>Modèle 06 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=6">Commander</a>
+      </article>
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=7">
+          <img src="catalogue-covers/modele-07.jpg" loading="lazy" decoding="async" alt="Couverture de Noir Sauvage, modèle 07">
+          <span><b>Noir Sauvage</b><small>Modèle 07 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=7">Commander</a>
+      </article>
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=8">
+          <img src="catalogue-covers/modele-08.jpg" loading="lazy" decoding="async" alt="Couverture d'Émeraude Bohème, modèle 08">
+          <span><b>Émeraude Bohème</b><small>Modèle 08 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=8">Commander</a>
+      </article>
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=9">
+          <img src="catalogue-covers/modele-09.jpg" loading="lazy" decoding="async" alt="Couverture de Chic Intemporel, modèle 09">
+          <span><b>Chic Intemporel</b><small>Modèle 09 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=9">Commander</a>
+      </article>
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=10">
+          <img src="catalogue-covers/modele-10.jpg" loading="lazy" decoding="async" alt="Couverture d'Élégance Nocturne, modèle 10">
+          <span><b>Élégance Nocturne</b><small>Modèle 10 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=10">Commander</a>
+      </article>
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=11">
+          <img src="catalogue-covers/modele-11.jpg" loading="lazy" decoding="async" alt="Couverture d'Aura Pourpre, modèle 11">
+          <span><b>Aura Pourpre</b><small>Modèle 11 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=11">Commander</a>
+      </article>
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=12">
+          <img src="catalogue-covers/modele-12.jpg" loading="lazy" decoding="async" alt="Couverture de Fuchsia Élégant, modèle 12">
+          <span><b>Fuchsia Élégant</b><small>Modèle 12 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=12">Commander</a>
+      </article>
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=13">
+          <img src="catalogue-covers/modele-13.jpg" loading="lazy" decoding="async" alt="Couverture d'Éclat Précieux, modèle 13">
+          <span><b>Éclat Précieux</b><small>Modèle 13 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=13">Commander</a>
+      </article>
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=14">
+          <img src="catalogue-covers/modele-14.jpg" loading="lazy" decoding="async" alt="Couverture de Soleil d'Abidjan, modèle 14">
+          <span><b>Soleil d'Abidjan</b><small>Modèle 14 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=14">Commander</a>
+      </article>
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=15">
+          <img src="catalogue-covers/modele-15.jpg" loading="lazy" decoding="async" alt="Couverture d'Ambre Envoûtant, modèle 15">
+          <span><b>Ambre Envoûtant</b><small>Modèle 15 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=15">Commander</a>
+      </article>
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=16">
+          <img src="catalogue-covers/modele-16.jpg" loading="lazy" decoding="async" alt="Couverture d'Harmonie Minérale, modèle 16">
+          <span><b>Harmonie Minérale</b><small>Modèle 16 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=16">Commander</a>
+      </article>
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=17">
+          <img src="catalogue-covers/modele-17.jpg" loading="lazy" decoding="async" alt="Couverture de Majesté Turquoise, modèle 17">
+          <span><b>Majesté Turquoise</b><small>Modèle 17 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=17">Commander</a>
+      </article>
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=18">
+          <img src="catalogue-covers/modele-18.jpg" loading="lazy" decoding="async" alt="Couverture de Rose d'Empire, modèle 18">
+          <span><b>Rose d'Empire</b><small>Modèle 18 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=18">Commander</a>
+      </article>
+      <article class="catalogue-carte-conteneur">
+        <a class="catalogue-carte" href="catalogue.html?modele=19">
+          <img src="catalogue-covers/modele-19.jpg" loading="lazy" decoding="async" alt="Couverture de Jardin Tropical, modèle 19">
+          <span><b>Jardin Tropical</b><small>Modèle 19 · Feuilleter</small></span>
+        </a>
+        <a class="bouton bouton--clair catalogue-commander" href="commande.html?modele=19">Commander</a>
+      </article>
+    </section>
+    <!-- Lecteur du catalogue feuilletable, masqué jusqu'au choix d'un modèle. -->
     <section class="flipbook" id="lecteur-catalogue" aria-label="Catalogue feuilletable" hidden>
       <a class="retour-catalogues" href="catalogue.html">← Tous les catalogues</a>
       <div class="flipbook-livre">
@@ -69,11 +212,13 @@
     </section>
   </main>
 
+  <!-- Pied de page et année mise à jour par script.js. -->
   <footer class="footer">
-    <p>Camilla Boutique — Votre destination mode preferée.</p>
+    <p>Camilla Boutique — L’élégance commence ici.</p>
     <small>&copy; <span id="annee"></span> Camilla Boutique</small>
   </footer>
 
+  <!-- Le JavaScript charge les catalogues et gère le feuilletage des pages. -->
   <script src="script.js"></script>
 </body>
 </html>
